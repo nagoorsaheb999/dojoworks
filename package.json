@@ -1,0 +1,14 @@
+{
+  "name": "deliverable-tracker",
+  "version": "1.0.0",
+  "description": "Web app for remote software teams to submit GitHub deliverables and track review status.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/api.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

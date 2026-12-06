@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deliverable Tracker — GitHub Review Workflow</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">DT</div>
+          <div>
+            <h1>Deliverable Tracker</h1>
+            <p class="subtitle">Track GitHub deliverables from submission to review</p>
+          </div>
+        </div>
+
+        <nav class="screen-tabs" aria-label="Screens">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            data-screen="developer"
+            aria-selected="true"
+          >
+            Developer Screen
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-screen="reviewer"
+            aria-selected="false"
+          >
+            Reviewer Screen
+            <span class="pill-count" id="pending-badge">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- DEVELOPER SCREEN -->
+      <section id="developer-screen" class="screen is-active">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Submit a Deliverable</h2>
+                <p class="muted">
+                  New submissions are validated on the server and saved as <strong>Pending</strong>.
+                </p>
+              </div>
+              <button type="button" id="fill-demo-btn" class="btn btn-secondary btn-sm">
+                Fill Demo Data
+              </button>
+            </div>
+
+            <form id="submission-form" novalidate>
+              <div class="form-group">
+                <label for="title">Project Title</label>
+                <input
+                  id="title"
+                  name="title"
+                  type="text"
+                  maxlength="120"
+                  placeholder="e.g. Webhook Retry Queue"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="githubUrl">GitHub Repository URL</label>
+                <input
+                  id="githubUrl"
+                  name="githubUrl"
+                  type="url"
+                  placeholder="https://github.com/org/repository"
+                  required
+                />
+                <span class="hint">Must be an https://github.com/owner/repo URL.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="summary">Short Summary</label>
+                <textarea
+                  id="summary"
+                  name="summary"
+                  rows="4"
+                  maxlength="1000"
+                  placeholder="Describe what was built, key changes, and how to verify it..."
+                  required
+                ></textarea>
+              </div>
+
+              <div id="form-feedback" class="alert" hidden></div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                  Submit Deliverable
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Team Deliverable Feed</h2>
+                <p class="muted">Live status and reviewer feedback across all submissions.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="dev-refresh-btn">
+                Refresh
+              </button>
+            </div>
+            <div id="developer-list" class="submission-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- REVIEWER SCREEN -->
+      <section id="reviewer-screen" class="screen" hidden>
+        <div class="card">
+          <div class="card-header reviewer-header">
+            <div>
+              <h2>Reviewer Queue</h2>
+              <p class="muted">
+                Select <strong>Approved</strong> or <strong>Changes Requested</strong>. A feedback
+                comment is required when requesting changes.
+              </p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter by status">
+              <button type="button" class="filter-btn is-active" data-status="">
+                All (<span data-count="all">0</span>)
+              </button>
+              <button type="button" class="filter-btn" data-status="Pending">
+                Pending (<span data-count="Pending">0</span>)
+              </button>
+              <button type="button" class="filter-btn" data-status="Approved">
+                Approved (<span data-count="Approved">0</span>)
+              </button>
+              <button type="button" class="filter-btn" data-status="Changes Requested">
+                Changes Requested (<span data-count="Changes Requested">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <div id="reviewer-list" class="submission-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
